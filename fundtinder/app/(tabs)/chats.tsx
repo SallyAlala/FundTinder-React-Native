@@ -5,7 +5,10 @@ import { ThemedView } from '@/components/themed-view/themed-view';
 import LottieView from 'lottie-react-native';
 import { useEffect, useState } from 'react';
 import { auth } from '@/config/firebase';
-import { fetchUsersIChattedWith, getMyAppId } from '@/services/user-service/userService';
+import {
+  fetchUsersIChattedWith,
+  getMyAppId,
+} from '@/services/user-service/userService';
 import Toast from 'react-native-toast-message';
 import { User } from '@/types/user';
 import { ChatRow } from '@/components/ui/chat-row/chat-row';

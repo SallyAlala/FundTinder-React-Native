@@ -70,10 +70,10 @@ export function ProfileCard({
           500,
           { duration: 350, easing: Easing.out(Easing.cubic) },
           () => {
-          runOnJS(onSwipeRight)();
+            runOnJS(onSwipeRight)();
 
-          translateX.value = 0;
-          rotate.value = 0;
+            translateX.value = 0;
+            rotate.value = 0;
           },
         );
       } else if (translateX.value < -120) {
@@ -81,10 +81,10 @@ export function ProfileCard({
           -500,
           { duration: 350, easing: Easing.out(Easing.cubic) },
           () => {
-          runOnJS(onSwipeLeft)();
+            runOnJS(onSwipeLeft)();
 
-          translateX.value = 0;
-          rotate.value = 0;
+            translateX.value = 0;
+            rotate.value = 0;
           },
         );
       } else {

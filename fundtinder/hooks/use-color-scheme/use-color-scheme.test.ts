@@ -25,11 +25,10 @@ jest.mock('react-native', () => {
   });
 });
 
-const mockedUseNativeColorScheme =
-  jest.requireMock('react-native')
-    .useColorScheme as jest.MockedFunction<
-    typeof import('react-native').useColorScheme
-  >;
+const mockedUseNativeColorScheme = jest.requireMock('react-native')
+  .useColorScheme as jest.MockedFunction<
+  typeof import('react-native').useColorScheme
+>;
 
 describe('useColorScheme', () => {
   beforeEach(() => {

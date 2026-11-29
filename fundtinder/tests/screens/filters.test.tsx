@@ -39,14 +39,18 @@ jest.mock('react-native-toast-message', () => ({
   default: { show: jest.fn() },
 }));
 
-const mockedFetchAvailableCities =
-  fetchAvailableCities as jest.MockedFunction<typeof fetchAvailableCities>;
-const mockedFetchAvailableThemes =
-  fetchAvailableThemes as jest.MockedFunction<typeof fetchAvailableThemes>;
-const mockedFetchMyFilters =
-  fetchMyFilters as jest.MockedFunction<typeof fetchMyFilters>;
-const mockedSaveMyFilters =
-  saveMyFilters as jest.MockedFunction<typeof saveMyFilters>;
+const mockedFetchAvailableCities = fetchAvailableCities as jest.MockedFunction<
+  typeof fetchAvailableCities
+>;
+const mockedFetchAvailableThemes = fetchAvailableThemes as jest.MockedFunction<
+  typeof fetchAvailableThemes
+>;
+const mockedFetchMyFilters = fetchMyFilters as jest.MockedFunction<
+  typeof fetchMyFilters
+>;
+const mockedSaveMyFilters = saveMyFilters as jest.MockedFunction<
+  typeof saveMyFilters
+>;
 const router = jest.requireMock('expo-router').router;
 const toast = jest.requireMock('react-native-toast-message').default;
 
@@ -65,7 +69,9 @@ describe('Filters screen', () => {
 
   describe('by default', () => {
     it('should keep the filter controls hidden while data is loading', () => {
-      mockedFetchAvailableThemes.mockImplementation(() => new Promise(() => {}));
+      mockedFetchAvailableThemes.mockImplementation(
+        () => new Promise(() => {}),
+      );
 
       const { queryByText } = render(<FilterTabScreen />);
 
@@ -103,8 +109,9 @@ describe('Filters screen', () => {
   describe('when the user saves the filters', () => {
     it('should save the selected values and navigate to the feed', async () => {
       mockedSaveMyFilters.mockResolvedValue(undefined);
-      const { getByText, getByDisplayValue, UNSAFE_getAllByType } =
-        render(<FilterTabScreen />);
+      const { getByText, getByDisplayValue, UNSAFE_getAllByType } = render(
+        <FilterTabScreen />,
+      );
 
       await waitFor(() => expect(getByText('Technology')).toBeTruthy());
       fireEvent.press(getByText('Technology'));

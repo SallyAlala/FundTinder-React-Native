@@ -265,7 +265,9 @@ export default function HomeScreen() {
         onRequestClose={() => setMatchedUser(null)}
       >
         <View style={styles.matchOverlay}>
-          <View style={[styles.matchCard, { backgroundColor: colors.background }]}>
+          <View
+            style={[styles.matchCard, { backgroundColor: colors.background }]}
+          >
             <LottieView
               source={require('@/assets/lottie/money-rain.json')}
               autoPlay

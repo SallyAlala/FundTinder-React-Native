@@ -59,10 +59,7 @@ export function MatchCard({
     >
       <Pressable
         onPress={onPress}
-        style={[
-          styles.profileButton,
-          { paddingRight: isDesktop ? 92 : 62 },
-        ]}
+        style={[styles.profileButton, { paddingRight: isDesktop ? 92 : 62 }]}
       >
         <Image
           source={{ uri: getProfilePictureUrl(profilePictureUrl, name) }}
@@ -70,25 +67,25 @@ export function MatchCard({
         />
 
         <View style={styles.content}>
-        <View style={styles.nameRow}>
-          <ThemedText type="defaultSemiBold" numberOfLines={1}>
-            {name}
+          <View style={styles.nameRow}>
+            <ThemedText type="defaultSemiBold" numberOfLines={1}>
+              {name}
+            </ThemedText>
+          </View>
+          <ThemedText>
+            {investor ? t('matches.investor') : t('matches.founder')} · {city}
           </ThemedText>
-        </View>
-        <ThemedText>
-          {investor ? t('matches.investor') : t('matches.founder')} · {city}
-        </ThemedText>
-        <View style={styles.matchLabel}>
-          <Sparkles size={15} color={colors.base} />
-          <ThemedText style={{ color: colors.base }}>
-            {t('matches.label')}
-          </ThemedText>
-        </View>
-        {sharedThemes.length > 0 && (
-          <ThemedText numberOfLines={1} style={styles.themes}>
-            {t('matches.shared')}: {sharedThemes.join(', ')}
-          </ThemedText>
-        )}
+          <View style={styles.matchLabel}>
+            <Sparkles size={15} color={colors.base} />
+            <ThemedText style={{ color: colors.base }}>
+              {t('matches.label')}
+            </ThemedText>
+          </View>
+          {sharedThemes.length > 0 && (
+            <ThemedText numberOfLines={1} style={styles.themes}>
+              {t('matches.shared')}: {sharedThemes.join(', ')}
+            </ThemedText>
+          )}
         </View>
       </Pressable>
 
@@ -161,23 +158,15 @@ export function MatchCard({
         >
           <View style={styles.dialogOverlay}>
             <View
-              style={[
-                styles.dialog,
-                { backgroundColor: colors.background },
-              ]}
+              style={[styles.dialog, { backgroundColor: colors.background }]}
             >
               <ThemedText type="subtitle">{t('matches.label')}</ThemedText>
               <ThemedText>{explanation}</ThemedText>
               <Pressable
                 onPress={() => setShowExplanation(false)}
-                style={[
-                  styles.dialogButton,
-                  { backgroundColor: colors.base },
-                ]}
+                style={[styles.dialogButton, { backgroundColor: colors.base }]}
               >
-                <ThemedText style={{ color: colors.background }}>
-                  OK
-                </ThemedText>
+                <ThemedText style={{ color: colors.background }}>OK</ThemedText>
               </Pressable>
             </View>
           </View>

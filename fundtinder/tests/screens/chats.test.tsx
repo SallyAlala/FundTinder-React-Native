@@ -15,7 +15,9 @@ jest.mock('@/services/user-service/userService', () => ({
 }));
 
 jest.mock('@/services/chat-service/chatService', () => ({
-  getProfilePictureUrl: jest.fn((url, name) => url || `https://example.test/${name}`),
+  getProfilePictureUrl: jest.fn(
+    (url, name) => url || `https://example.test/${name}`,
+  ),
   subscribeUnreadStatus: jest.fn(() => jest.fn()),
 }));
 
@@ -69,9 +71,8 @@ const toast = jest.requireMock('react-native-toast-message').default;
 const mockedSubscribeUnreadStatus = jest.requireMock(
   '@/services/chat-service/chatService',
 ).subscribeUnreadStatus as jest.Mock;
-const mockedUseLocalSearchParams = jest.requireMock(
-  'expo-router',
-).useLocalSearchParams as jest.Mock;
+const mockedUseLocalSearchParams = jest.requireMock('expo-router')
+  .useLocalSearchParams as jest.Mock;
 const mockedUseIsDesktop = jest.requireMock(
   '@/hooks/use-is-desktop/use-is-desktop',
 ).useIsDesktop as jest.Mock;
@@ -103,7 +104,9 @@ describe('Chats screen', () => {
   describe('by default', () => {
     it('should render a loading state while chats are loading', () => {
       mockedGetMyAppId.mockImplementation(() => new Promise(() => {}));
-      mockedFetchUsersIChattedWith.mockImplementation(() => new Promise(() => {}));
+      mockedFetchUsersIChattedWith.mockImplementation(
+        () => new Promise(() => {}),
+      );
 
       const { getByTestId } = render(<ChatsTabScreen />);
 
@@ -114,7 +117,9 @@ describe('Chats screen', () => {
       const { getByText } = render(<ChatsTabScreen />);
 
       await waitFor(() => expect(getByText('Alex')).toBeTruthy());
-      expect(mockedFetchUsersIChattedWith).toHaveBeenCalledWith('firebase-user');
+      expect(mockedFetchUsersIChattedWith).toHaveBeenCalledWith(
+        'firebase-user',
+      );
     });
 
     it('should render the empty state when the user has no conversations', async () => {
@@ -133,10 +138,12 @@ describe('Chats screen', () => {
         selectedOtherAppId: 'app-2',
       });
       let unreadCallback!: (hasUnread: boolean) => void;
-      mockedSubscribeUnreadStatus.mockImplementation((_id, _appId, callback) => {
-        unreadCallback = callback;
-        return jest.fn();
-      });
+      mockedSubscribeUnreadStatus.mockImplementation(
+        (_id, _appId, callback) => {
+          unreadCallback = callback;
+          return jest.fn();
+        },
+      );
 
       render(<ChatsTabScreen />);
 

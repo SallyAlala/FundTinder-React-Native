@@ -45,7 +45,8 @@ jest.mock('expo-router', () => {
   const React = require('react');
   return {
     router: { push: jest.fn() },
-    useFocusEffect: (callback: () => void) => React.useEffect(callback, [callback]),
+    useFocusEffect: (callback: () => void) =>
+      React.useEffect(callback, [callback]),
   };
 });
 
@@ -103,22 +104,28 @@ jest.mock('@/components/ui/match-card/match-card', () => {
   };
 });
 
-const mockedFetchFiltersByAppId =
-  fetchFiltersByAppId as jest.MockedFunction<typeof fetchFiltersByAppId>;
-const mockedFetchMyFilters =
-  fetchMyFilters as jest.MockedFunction<typeof fetchMyFilters>;
-const mockedFetchAllUsers =
-  fetchAllUsers as jest.MockedFunction<typeof fetchAllUsers>;
-const mockedFetchUserByAppId =
-  fetchUserByAppId as jest.MockedFunction<typeof fetchUserByAppId>;
+const mockedFetchFiltersByAppId = fetchFiltersByAppId as jest.MockedFunction<
+  typeof fetchFiltersByAppId
+>;
+const mockedFetchMyFilters = fetchMyFilters as jest.MockedFunction<
+  typeof fetchMyFilters
+>;
+const mockedFetchAllUsers = fetchAllUsers as jest.MockedFunction<
+  typeof fetchAllUsers
+>;
+const mockedFetchUserByAppId = fetchUserByAppId as jest.MockedFunction<
+  typeof fetchUserByAppId
+>;
 const mockedGetMyAppId = getMyAppId as jest.MockedFunction<typeof getMyAppId>;
 const mockedFetchMutualMatchAppIds =
   fetchMutualMatchAppIds as jest.MockedFunction<typeof fetchMutualMatchAppIds>;
-const mockedRankMatchesWithLili =
-  rankMatchesWithLili as jest.MockedFunction<typeof rankMatchesWithLili>;
+const mockedRankMatchesWithLili = rankMatchesWithLili as jest.MockedFunction<
+  typeof rankMatchesWithLili
+>;
 const mockedUnmatch = unmatch as jest.MockedFunction<typeof unmatch>;
-const mockedGetOrCreateChat =
-  getOrCreateChat as jest.MockedFunction<typeof getOrCreateChat>;
+const mockedGetOrCreateChat = getOrCreateChat as jest.MockedFunction<
+  typeof getOrCreateChat
+>;
 const router = jest.requireMock('expo-router').router;
 const toast = jest.requireMock('react-native-toast-message').default;
 
@@ -155,8 +162,18 @@ describe('Matches screen', () => {
     mockedFetchFiltersByAppId.mockResolvedValue(filters);
     mockedFetchMutualMatchAppIds.mockResolvedValue(['app-2', 'app-3']);
     mockedRankMatchesWithLili.mockResolvedValue([
-      { candidateId: 'app-2', score: 60, sharedThemes: [], explanation: 'Good' },
-      { candidateId: 'app-3', score: 90, sharedThemes: ['Technology'], explanation: 'Great' },
+      {
+        candidateId: 'app-2',
+        score: 60,
+        sharedThemes: [],
+        explanation: 'Good',
+      },
+      {
+        candidateId: 'app-3',
+        score: 90,
+        sharedThemes: ['Technology'],
+        explanation: 'Great',
+      },
     ]);
     mockedUnmatch.mockResolvedValue(undefined);
     mockedGetOrCreateChat.mockResolvedValue(undefined);
@@ -180,7 +197,9 @@ describe('Matches screen', () => {
 
       const { getByText } = render(<MatchesTabScreen />);
 
-      await waitFor(() => expect(getByText('No mutual matches yet.')).toBeTruthy());
+      await waitFor(() =>
+        expect(getByText('No mutual matches yet.')).toBeTruthy(),
+      );
     });
 
     it('should render mutual matches in ranking order', async () => {
@@ -197,7 +216,9 @@ describe('Matches screen', () => {
 
       const { getByText } = render(<MatchesTabScreen />);
 
-      await waitFor(() => expect(getByText('No mutual matches yet.')).toBeTruthy());
+      await waitFor(() =>
+        expect(getByText('No mutual matches yet.')).toBeTruthy(),
+      );
       expect(toast.show).toHaveBeenCalledWith(
         expect.objectContaining({ text2: 'Failed to load matches.' }),
       );
@@ -305,7 +326,9 @@ describe('Matches screen', () => {
         mockedUnmatch.mockRejectedValue(new Error('Unmatch failed'));
         const { getByTestId, getAllByTestId } = render(<MatchesTabScreen />);
 
-        await waitFor(() => expect(getByTestId('unmatch-1. Beta')).toBeTruthy());
+        await waitFor(() =>
+          expect(getByTestId('unmatch-1. Beta')).toBeTruthy(),
+        );
         fireEvent.press(getByTestId('unmatch-1. Beta'));
 
         await waitFor(() => {
@@ -327,7 +350,9 @@ describe('Matches screen', () => {
 
         const { getByText } = render(<MatchesTabScreen />);
 
-        await waitFor(() => expect(getByText('No mutual matches yet.')).toBeTruthy());
+        await waitFor(() =>
+          expect(getByText('No mutual matches yet.')).toBeTruthy(),
+        );
         expect(mockedGetMyAppId).not.toHaveBeenCalled();
       });
     });
