@@ -64,9 +64,7 @@ export default function MatchesTabScreen() {
         fetchAllUsers(),
         fetchMyFilters(),
       ]);
-      const mutualMatchAppIds = new Set(
-        await fetchMutualMatchAppIds(myAppId),
-      );
+      const mutualMatchAppIds = new Set(await fetchMutualMatchAppIds(myAppId));
 
       if (!currentUser) {
         throw new Error('Current user profile not found');
@@ -112,9 +110,7 @@ export default function MatchesTabScreen() {
 
           return { ...candidate, ...ranking };
         })
-        .sort(
-          (a, b) => b.score - a.score || a.name.localeCompare(b.name),
-        );
+        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
       setMatches(rankedMatches);
     } catch (error) {
@@ -161,12 +157,8 @@ export default function MatchesTabScreen() {
       >
         <Sparkles size={22} color={colors.base} />
         <View style={styles.infoContent}>
-          <ThemedText type="defaultSemiBold">
-            {t('matches.ranking')}
-          </ThemedText>
-          <ThemedText>
-            {t('matches.rankingDescription')}
-          </ThemedText>
+          <ThemedText type="defaultSemiBold">{t('matches.ranking')}</ThemedText>
+          <ThemedText>{t('matches.rankingDescription')}</ThemedText>
         </View>
       </View>
 
@@ -200,8 +192,8 @@ export default function MatchesTabScreen() {
                 console.error(error);
                 Toast.show({
                   type: 'error',
-                          text1: t('common.error'),
-                          text2: t('matches.unmatchFailed'),
+                  text1: t('common.error'),
+                  text2: t('matches.unmatchFailed'),
                 });
               }
             }}

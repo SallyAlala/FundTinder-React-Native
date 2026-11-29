@@ -16,11 +16,10 @@ jest.mock('react-native', () => {
   });
 });
 
-const mockedUseWindowDimensions =
-  jest.requireMock('react-native')
-    .useWindowDimensions as jest.MockedFunction<
-    typeof import('react-native').useWindowDimensions
-  >;
+const mockedUseWindowDimensions = jest.requireMock('react-native')
+  .useWindowDimensions as jest.MockedFunction<
+  typeof import('react-native').useWindowDimensions
+>;
 
 describe('useIsDesktop', () => {
   describe('when the window is narrower than the desktop breakpoint', () => {

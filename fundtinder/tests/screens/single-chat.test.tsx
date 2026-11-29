@@ -9,13 +9,16 @@ jest.mock('expo-router', () => ({
 
 jest.mock('@/components/ui/chat-view/chat-view', () => ({
   ChatView: jest.fn(() =>
-    require('react').createElement(require('react-native').Text, null, 'Chat view'),
+    require('react').createElement(
+      require('react-native').Text,
+      null,
+      'Chat view',
+    ),
   ),
 }));
 
-const mockedUseLocalSearchParams = jest.requireMock(
-  'expo-router',
-).useLocalSearchParams as jest.Mock;
+const mockedUseLocalSearchParams = jest.requireMock('expo-router')
+  .useLocalSearchParams as jest.Mock;
 const mockedChatView = ChatView as jest.MockedFunction<typeof ChatView>;
 
 describe('Single chat screen', () => {

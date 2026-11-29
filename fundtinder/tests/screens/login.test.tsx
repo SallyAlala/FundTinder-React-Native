@@ -98,9 +98,7 @@ describe('Login screen', () => {
 
   describe('when login is still loading', () => {
     it('should ignore repeated clicks until the service resolves', async () => {
-      let resolveLogin!: (
-        value: Awaited<ReturnType<typeof login>>,
-      ) => void;
+      let resolveLogin!: (value: Awaited<ReturnType<typeof login>>) => void;
       mockedLogin.mockImplementation(
         () =>
           new Promise((resolve) => {
@@ -144,47 +142,45 @@ describe('Login screen', () => {
   });
 
   describe('when login fails for an unexpected reason', () => {
-      it('should show the generic error toast', async () => {
-        mockedLogin.mockRejectedValue(new Error('Network unavailable'));
-        const { getByText } = render(<LoginScreen />);
+    it('should show the generic error toast', async () => {
+      mockedLogin.mockRejectedValue(new Error('Network unavailable'));
+      const { getByText } = render(<LoginScreen />);
 
-        fireEvent.press(getByText('Login'));
+      fireEvent.press(getByText('Login'));
 
-        await waitFor(() => {
-          expect(toast.show).toHaveBeenCalledWith(
-            expect.objectContaining({
-              text2: 'An unknown error occurred, please try again later!',
-            }),
-          );
-        });
+      await waitFor(() => {
+        expect(toast.show).toHaveBeenCalledWith(
+          expect.objectContaining({
+            text2: 'An unknown error occurred, please try again later!',
+          }),
+        );
       });
     });
+  });
 
   describe('when the user opens the sign-up screen', () => {
-      it('should navigate to sign up', () => {
-        const { getByText } = render(<LoginScreen />);
+    it('should navigate to sign up', () => {
+      const { getByText } = render(<LoginScreen />);
 
-        fireEvent.press(getByText('Sign Up'));
+      fireEvent.press(getByText('Sign Up'));
 
-        expect(router.navigate).toHaveBeenCalledWith('/sign-up');
-      });
+      expect(router.navigate).toHaveBeenCalledWith('/sign-up');
     });
+  });
 
   describe('when the screen is rendered on desktop', () => {
-      it('should show the desktop introduction and login card', () => {
-        mockedUseIsDesktop.mockReturnValue(true);
+    it('should show the desktop introduction and login card', () => {
+      mockedUseIsDesktop.mockReturnValue(true);
 
-        const { getByText } = render(<LoginScreen />);
+      const { getByText } = render(<LoginScreen />);
 
-        expect(getByText('Connect founders with investors.')).toBeTruthy();
-        expect(
-          getByText('🚀 Discover startup opportunities'),
-        ).toBeTruthy();
+      expect(getByText('Connect founders with investors.')).toBeTruthy();
+      expect(getByText('🚀 Discover startup opportunities')).toBeTruthy();
 
-        fireEvent.press(getByText('Sign Up'));
-        expect(router.navigate).toHaveBeenCalledWith('/sign-up');
+      fireEvent.press(getByText('Sign Up'));
+      expect(router.navigate).toHaveBeenCalledWith('/sign-up');
 
-        mockedUseIsDesktop.mockReturnValue(false);
+      mockedUseIsDesktop.mockReturnValue(false);
     });
   });
 });

@@ -12,11 +12,7 @@ import { db } from '@/config/firebase';
 import { getAiAuthHeaders } from '@/services/ai-auth/aiAuth';
 import { FeedFilters } from '@/types/feed-filters';
 import { User } from '@/types/user';
-import {
-  AiMatchRanking,
-  MatchCandidate,
-  Swipe,
-} from '@/types/match';
+import { AiMatchRanking, MatchCandidate, Swipe } from '@/types/match';
 import { AI_FUNCTION_URLS } from '@/constants/api';
 
 const getSwipeId = (fromAppId: string, toAppId: string) =>
@@ -44,9 +40,7 @@ export const saveSwipe = async (
 
   const reverseSwipeData = reverseSwipe.data() as Swipe | undefined;
 
-  return Boolean(
-    reverseSwipeData?.wantToMatch ?? reverseSwipeData?.liked,
-  );
+  return Boolean(reverseSwipeData?.wantToMatch ?? reverseSwipeData?.liked);
 };
 
 export const unmatch = async (appId: string, otherAppId: string) => {
@@ -67,12 +61,8 @@ export const fetchSwipedAppIds = async (fromAppId: string) => {
 
 export const fetchMutualMatchAppIds = async (appId: string) => {
   const [outgoingSnapshot, incomingSnapshot] = await Promise.all([
-    getDocs(
-      query(collection(db, 'swipes'), where('fromAppId', '==', appId)),
-    ),
-    getDocs(
-      query(collection(db, 'swipes'), where('toAppId', '==', appId)),
-    ),
+    getDocs(query(collection(db, 'swipes'), where('fromAppId', '==', appId))),
+    getDocs(query(collection(db, 'swipes'), where('toAppId', '==', appId))),
   ]);
 
   const likedByMe = new Set(
@@ -95,27 +85,24 @@ export const rankMatchesWithLili = async (
   currentPreferences: FeedFilters,
   candidates: MatchCandidate[],
 ): Promise<AiMatchRanking[]> => {
-  const response = await fetch(
-    AI_FUNCTION_URLS.rankMatches,
-    {
-      method: 'POST',
-      headers: await getAiAuthHeaders(),
-      body: JSON.stringify({
-        currentUser,
-        currentPreferences,
-        candidates: candidates.map(({ user, preferences }) => ({
-          id: user.uid,
-          name: user.name,
-          city: user.city,
-          budget: user.budget,
-          investor: user.investor,
-          description: user.description,
-          themes: user.themes,
-          preferences,
-        })),
-      }),
-    },
-  );
+  const response = await fetch(AI_FUNCTION_URLS.rankMatches, {
+    method: 'POST',
+    headers: await getAiAuthHeaders(),
+    body: JSON.stringify({
+      currentUser,
+      currentPreferences,
+      candidates: candidates.map(({ user, preferences }) => ({
+        id: user.uid,
+        name: user.name,
+        city: user.city,
+        budget: user.budget,
+        investor: user.investor,
+        description: user.description,
+        themes: user.themes,
+        preferences,
+      })),
+    }),
+  });
 
   if (!response.ok) {
     throw new Error('Failed to rank matches with Lili');

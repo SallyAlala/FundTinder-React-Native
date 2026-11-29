@@ -10,13 +10,10 @@ jest.mock('@/hooks/use-color-scheme/use-color-scheme', () => ({
   useColorScheme: jest.fn(() => 'light'),
 }));
 
-jest.mock(
-  '@/components/parallax-scroll-view/parallax-scroll-view',
-  () => ({
-    __esModule: true,
-    default: ({ children }: { children: React.ReactNode }) => children,
-  }),
-);
+jest.mock('@/components/parallax-scroll-view/parallax-scroll-view', () => ({
+  __esModule: true,
+  default: ({ children }: { children: React.ReactNode }) => children,
+}));
 
 jest.mock('lucide-react-native', () => ({
   Moon: () => null,

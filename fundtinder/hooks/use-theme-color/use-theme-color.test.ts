@@ -5,9 +5,9 @@ jest.mock('@/hooks/use-color-scheme/use-color-scheme', () => ({
   useColorScheme: jest.fn(),
 }));
 
-const mockedUseColorScheme =
-  jest.requireMock('@/hooks/use-color-scheme/use-color-scheme')
-    .useColorScheme as jest.Mock;
+const mockedUseColorScheme = jest.requireMock(
+  '@/hooks/use-color-scheme/use-color-scheme',
+).useColorScheme as jest.Mock;
 
 describe('useThemeColor', () => {
   beforeEach(() => {

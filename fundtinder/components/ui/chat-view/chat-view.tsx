@@ -13,7 +13,10 @@ import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
 import { useEffect, useRef, useState } from 'react';
 import { Message } from '@/types/message';
 import { User } from '@/types/user';
-import { fetchUserByAppId, getMyAppId } from '@/services/user-service/userService';
+import {
+  fetchUserByAppId,
+  getMyAppId,
+} from '@/services/user-service/userService';
 import {
   getProfilePictureUrl,
   markChatAsRead,

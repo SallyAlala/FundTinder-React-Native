@@ -83,13 +83,17 @@ describe('Lili AI screen', () => {
 
     fireEvent(suggestion, 'hoverIn');
     fireEvent(suggestion, 'hoverOut');
-    fireEvent(UNSAFE_getByType(require('react-native').ScrollView), 'contentSizeChange');
+    fireEvent(
+      UNSAFE_getByType(require('react-native').ScrollView),
+      'contentSizeChange',
+    );
   });
 
   describe('when the user sends text', () => {
     it('should clear the input and show the successful answer', async () => {
-      const { getByPlaceholderText, getByText, queryByDisplayValue } =
-        render(<LiliAITabScreen />);
+      const { getByPlaceholderText, getByText, queryByDisplayValue } = render(
+        <LiliAITabScreen />,
+      );
       const input = getByPlaceholderText('Ask Lili AI...');
 
       fireEvent.changeText(input, '  Explain themes  ');
@@ -106,12 +110,9 @@ describe('Lili AI screen', () => {
     describe('when Lili is answering', () => {
       it('should show the typing state and ignore another send until the answer arrives', async () => {
         mockedAskLili.mockImplementation(() => new Promise(() => {}));
-        const {
-          getByPlaceholderText,
-          getByText,
-          getByLabelText,
-        } =
-          render(<LiliAITabScreen />);
+        const { getByPlaceholderText, getByText, getByLabelText } = render(
+          <LiliAITabScreen />,
+        );
         const input = getByPlaceholderText('Ask Lili AI...');
 
         fireEvent.changeText(input, 'First question');
@@ -131,10 +132,17 @@ describe('Lili AI screen', () => {
               setTimeout(() => resolve('Delayed answer'), 20),
             ),
         );
-        const { getByPlaceholderText, getByText, getByLabelText, queryByLabelText } =
-          render(<LiliAITabScreen />);
+        const {
+          getByPlaceholderText,
+          getByText,
+          getByLabelText,
+          queryByLabelText,
+        } = render(<LiliAITabScreen />);
 
-        fireEvent.changeText(getByPlaceholderText('Ask Lili AI...'), 'Question');
+        fireEvent.changeText(
+          getByPlaceholderText('Ask Lili AI...'),
+          'Question',
+        );
         fireEvent.press(getByText('Send'));
 
         expect(getByLabelText('Typing')).toBeTruthy();

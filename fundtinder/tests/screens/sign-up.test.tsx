@@ -76,7 +76,9 @@ describe('SignUp screen', () => {
       expect(getByPlaceholderText('Enter your email')).toBeTruthy();
       expect(getByPlaceholderText('Enter your password')).toBeTruthy();
       expect(getByPlaceholderText('City of residence')).toBeTruthy();
-      expect(getByPlaceholderText('Enter the budget needed/invested')).toBeTruthy();
+      expect(
+        getByPlaceholderText('Enter the budget needed/invested'),
+      ).toBeTruthy();
       expect(
         getByPlaceholderText('Enter description of your requirements'),
       ).toBeTruthy();
@@ -126,7 +128,10 @@ describe('SignUp screen', () => {
         getByPlaceholderText('Enter your email'),
         'person@example.com',
       );
-      fireEvent.changeText(getByPlaceholderText('Enter your password'), 'secret');
+      fireEvent.changeText(
+        getByPlaceholderText('Enter your password'),
+        'secret',
+      );
       fireEvent.changeText(getByPlaceholderText('City of residence'), 'Pecs');
       fireEvent.changeText(
         getByPlaceholderText('Enter the budget needed/invested'),
@@ -156,9 +161,7 @@ describe('SignUp screen', () => {
 
   describe('when sign up is still loading', () => {
     it('should ignore repeated clicks until the service resolves', async () => {
-      let resolveSignUp!: (
-        value: Awaited<ReturnType<typeof signUp>>,
-      ) => void;
+      let resolveSignUp!: (value: Awaited<ReturnType<typeof signUp>>) => void;
       mockedSignUp.mockImplementation(
         () =>
           new Promise((resolve) => {
@@ -170,15 +173,17 @@ describe('SignUp screen', () => {
         getByText,
         UNSAFE_getByType,
         UNSAFE_queryByType,
-      } =
-        render(<SignUpScreen />);
+      } = render(<SignUpScreen />);
 
       fireEvent.changeText(getByPlaceholderText('Enter your name'), 'Person');
       fireEvent.changeText(
         getByPlaceholderText('Enter your email'),
         'person@example.com',
       );
-      fireEvent.changeText(getByPlaceholderText('Enter your password'), 'secret');
+      fireEvent.changeText(
+        getByPlaceholderText('Enter your password'),
+        'secret',
+      );
       fireEvent.changeText(getByPlaceholderText('City of residence'), 'Pecs');
       fireEvent.changeText(
         getByPlaceholderText('Enter the budget needed/invested'),
@@ -214,7 +219,10 @@ describe('SignUp screen', () => {
         getByPlaceholderText('Enter your email'),
         'person@example.com',
       );
-      fireEvent.changeText(getByPlaceholderText('Enter your password'), 'secret');
+      fireEvent.changeText(
+        getByPlaceholderText('Enter your password'),
+        'secret',
+      );
       fireEvent.changeText(getByPlaceholderText('City of residence'), 'Pecs');
       fireEvent.changeText(
         getByPlaceholderText('Enter the budget needed/invested'),

@@ -37,11 +37,7 @@ export default function ParallaxScrollView({
           translateY: interpolate(
             scrollOffset.value,
             [-PARALLAX_HEADER_HEIGHT, 0, PARALLAX_HEADER_HEIGHT],
-            [
-              -PARALLAX_HEADER_HEIGHT / 2,
-              0,
-              PARALLAX_HEADER_HEIGHT * 0.75,
-            ],
+            [-PARALLAX_HEADER_HEIGHT / 2, 0, PARALLAX_HEADER_HEIGHT * 0.75],
           ),
         },
         {
