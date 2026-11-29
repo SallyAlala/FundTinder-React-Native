@@ -3,33 +3,56 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import LottieView from 'lottie-react-native';
 import Toast from 'react-native-toast-message';
 
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { TextField } from '@/components/ui/text-field';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import ParallaxScrollView from '@/components/parallax-scroll-view/parallax-scroll-view';
+import { TextField } from '@/components/ui/text-field/text-field';
+import { ThemedText } from '@/components/themed-text/themed-text';
+import { ThemedView } from '@/components/themed-view/themed-view';
 
 import { Colors } from '@/constants/theme';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-import { useIsDesktop } from '@/hooks/use-is-desktop';
+import { useColorScheme } from '@/hooks/use-color-scheme/use-color-scheme';
+import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
 
 import {
   fetchAvailableCities,
   fetchMyFilters,
   saveMyFilters,
-} from '@/services/filterService';
-import { Button } from '@/components/ui/button';
+} from '@/services/filter-service/filterService';
+import { Button } from '@/components/ui/button/button';
 import { router } from 'expo-router';
-import { fetchAvailableThemes } from '@/services/userService';
+import { fetchAvailableThemes } from '@/services/user-service/userService';
 import { useTranslation } from 'react-i18next';
-import { Loading } from '@/components/ui/loading';
+
+const filterLabelKeys: Record<string, string> = {
+  'Business Growth': 'businessGrowth',
+  'Digital Products': 'digitalProducts',
+  EdTech: 'edTech',
+  'Gen Z': 'genZ',
+  'Mental Health': 'mentalHealth',
+  Philanthropy: 'philanthropy',
+  'Product Development': 'productDevelopment',
+  Software: 'software',
+  'Strategic Investment': 'strategicInvestment',
+  Technology: 'technology',
+  'Technology Innovation': 'technologyInnovation',
+  'Wellness App': 'wellnessApp',
+  Amsterdam: 'amsterdam',
+  Budapest: 'budapest',
+  Demo: 'demo',
+  London: 'london',
+  'Washington D.C.': 'washingtonDc',
+};
 
 export default function FilterTabScreen() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
   const colors = isDark ? Colors.dark : Colors.light;
-  const { t } = useTranslation();
   const isDesktop = useIsDesktop();
+  const { t } = useTranslation();
+  const getFilterLabel = (group: 'themeLabels' | 'cityLabels', value: string) =>
+    t(`filters.${group}.${filterLabelKeys[value] ?? value}`, {
+      defaultValue: value,
+    });
 
   const [cities, setCities] = useState<string[]>([]);
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
@@ -57,7 +80,7 @@ export default function FilterTabScreen() {
         setSelectedCities(filters.cities);
         setMinBudget(filters.minBudget);
         setMaxBudget(filters.maxBudget);
-      } catch {
+      } catch (error) {
         Toast.show({
           type: 'error',
           text1: t('common.error'),
@@ -132,11 +155,7 @@ export default function FilterTabScreen() {
         <ThemedText type="title">{t('tabs.filters')}</ThemedText>
       </ThemedView>
 
-      {loading ? (
-        <View style={styles.loadingContainer}>
-          <Loading />
-        </View>
-      ) : (
+      {!loading && (
         <>
           <View style={styles.section}>
             <ThemedText type="subtitle">{t('filters.themes')}</ThemedText>
@@ -157,7 +176,7 @@ export default function FilterTabScreen() {
                   >
                     <ThemedText>
                       {selected ? '✓ ' : ''}
-                      {theme}
+                      {getFilterLabel('themeLabels', theme)}
                     </ThemedText>
                   </Pressable>
                 );
@@ -183,7 +202,7 @@ export default function FilterTabScreen() {
                   >
                     <ThemedText>
                       {selected ? '✓ ' : ''}
-                      {city}
+                      {getFilterLabel('cityLabels', city)}
                     </ThemedText>
                   </Pressable>
                 );
@@ -198,20 +217,16 @@ export default function FilterTabScreen() {
               type="numeric"
               label={t('filters.minimumBudget')}
               keyboardType="numeric"
-              value={String(minBudget)}
-              onChangeText={(text) =>
-                setMinBudget(Number(text.replace(/\D/g, '')) || 0)
-              }
+              value={minBudget.toString()}
+              onChangeText={(text) => setMinBudget(Number(text) || 0)}
             />
 
             <TextField
               type="numeric"
               label={t('filters.maximumBudget')}
               keyboardType="numeric"
-              value={String(maxBudget)}
-              onChangeText={(text) =>
-                setMaxBudget(Number(text.replace(/\D/g, '')) || 0)
-              }
+              value={maxBudget.toString()}
+              onChangeText={(text) => setMaxBudget(Number(text) || 0)}
             />
           </View>
           <View style={isDesktop && styles.desktopButtonContainer}>
@@ -260,12 +275,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     paddingBottom: 24,
-  },
-
-  loadingContainer: {
-    minHeight: 320,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
 
   section: {

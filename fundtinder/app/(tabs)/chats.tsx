@@ -1,23 +1,23 @@
 import { StyleSheet, View } from 'react-native';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import ParallaxScrollView from '@/components/parallax-scroll-view/parallax-scroll-view';
+import { ThemedText } from '@/components/themed-text/themed-text';
+import { ThemedView } from '@/components/themed-view/themed-view';
 import LottieView from 'lottie-react-native';
 import { useEffect, useState } from 'react';
 import { auth } from '@/config/firebase';
-import { fetchUsersIChattedWith, getMyAppId } from '@/services/userService';
+import { fetchUsersIChattedWith, getMyAppId } from '@/services/user-service/userService';
 import Toast from 'react-native-toast-message';
 import { User } from '@/types/user';
-import { ChatRow } from '@/components/ui/chat-row';
-import { Loading } from '@/components/ui/loading';
-import { useIsDesktop } from '@/hooks/use-is-desktop';
+import { ChatRow } from '@/components/ui/chat-row/chat-row';
+import { Loading } from '@/components/ui/loading/loading';
+import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
 import { router, useLocalSearchParams } from 'expo-router';
-import { buildChatId } from '@/utils/chat-id-builder';
+import { buildChatId } from '@/utils/chat-id-builder/chat-id-builder';
 import {
   getProfilePictureUrl,
   subscribeUnreadStatus,
-} from '@/services/chatService';
-import { ChatView } from '@/components/ui/chat-view';
+} from '@/services/chat-service/chatService';
+import { ChatView } from '@/components/ui/chat-view/chat-view';
 import { useTranslation } from 'react-i18next';
 
 export default function ChatsTabScreen() {
@@ -82,7 +82,7 @@ export default function ChatsTabScreen() {
 
         const data = await fetchUsersIChattedWith(uid);
         setUsers(data);
-      } catch {
+      } catch (error) {
         Toast.show({
           type: 'error',
           text1: t('common.error'),

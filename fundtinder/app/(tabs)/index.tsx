@@ -1,19 +1,19 @@
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import ParallaxScrollView from '@/components/parallax-scroll-view/parallax-scroll-view';
+import { ThemedText } from '@/components/themed-text/themed-text';
+import { ThemedView } from '@/components/themed-view/themed-view';
 import LottieView from 'lottie-react-native';
 import React, { useCallback, useState } from 'react';
-import { fetchAllUsers, getMyAppId } from '@/services/userService';
-import { ProfileCard } from '@/components/ui/card';
+import { fetchAllUsers, getMyAppId } from '@/services/user-service/userService';
+import { ProfileCard } from '@/components/ui/card/card';
 import { User } from '@/types/user';
-import { useIsDesktop } from '@/hooks/use-is-desktop';
-import { Loading } from '@/components/ui/loading';
-import { filterUsers } from '@/utils/user-filter';
-import { fetchMyFilters } from '@/services/filterService';
+import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
+import { Loading } from '@/components/ui/loading/loading';
+import { filterUsers } from '@/utils/user-filter/user-filter';
+import { fetchMyFilters } from '@/services/filter-service/filterService';
 import { router, useFocusEffect } from 'expo-router';
-import { Button } from '@/components/ui/button';
-import { buildChatId } from '@/utils/chat-id-builder';
+import { Button } from '@/components/ui/button/button';
+import { buildChatId } from '@/utils/chat-id-builder/chat-id-builder';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,13 +21,13 @@ import {
   MessageCircle,
 } from 'lucide-react-native';
 import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useColorScheme } from '@/hooks/use-color-scheme/use-color-scheme';
 import Toast from 'react-native-toast-message';
 import {
   fetchMutualMatchAppIds,
   fetchSwipedAppIds,
   saveSwipe,
-} from '@/services/matchService';
+} from '@/services/match-service/matchService';
 import { useTranslation } from 'react-i18next';
 
 export default function HomeScreen() {
@@ -265,9 +265,7 @@ export default function HomeScreen() {
         onRequestClose={() => setMatchedUser(null)}
       >
         <View style={styles.matchOverlay}>
-          <View
-            style={[styles.matchCard, { backgroundColor: colors.background }]}
-          >
+          <View style={[styles.matchCard, { backgroundColor: colors.background }]}>
             <LottieView
               source={require('@/assets/lottie/money-rain.json')}
               autoPlay

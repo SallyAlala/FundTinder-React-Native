@@ -5,40 +5,40 @@ import { Sparkles } from 'lucide-react-native';
 import LottieView from 'lottie-react-native';
 import Toast from 'react-native-toast-message';
 
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { MatchCard } from '@/components/ui/match-card';
-import { Loading } from '@/components/ui/loading';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import ParallaxScrollView from '@/components/parallax-scroll-view/parallax-scroll-view';
+import { MatchCard } from '@/components/ui/match-card/match-card';
+import { Loading } from '@/components/ui/loading/loading';
+import { ThemedText } from '@/components/themed-text/themed-text';
+import { ThemedView } from '@/components/themed-view/themed-view';
 import { Colors } from '@/constants/theme';
 import { auth } from '@/config/firebase';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-import { useIsDesktop } from '@/hooks/use-is-desktop';
-import { fetchFiltersByAppId, fetchMyFilters } from '@/services/filterService';
+import { useColorScheme } from '@/hooks/use-color-scheme/use-color-scheme';
+import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
+import {
+  fetchFiltersByAppId,
+  fetchMyFilters,
+} from '@/services/filter-service/filterService';
 import {
   fetchAllUsers,
   fetchUserByAppId,
   getMyAppId,
-} from '@/services/userService';
+} from '@/services/user-service/userService';
 import { FeedFilters } from '@/types/feed-filters';
-import { User } from '@/types/user';
-import { buildChatId } from '@/utils/chat-id-builder';
-import { getOrCreateChat } from '@/services/chatService';
+import { buildChatId } from '@/utils/chat-id-builder/chat-id-builder';
+import { getOrCreateChat } from '@/services/chat-service/chatService';
 import {
-  AiMatchRanking,
   fetchMutualMatchAppIds,
   rankMatchesWithLili,
   unmatch,
-} from '@/services/matchService';
+} from '@/services/match-service/matchService';
+import { RankedMatch } from '@/types/match';
 import { useTranslation } from 'react-i18next';
-
-type RankedMatch = User & AiMatchRanking;
 
 export default function MatchesTabScreen() {
   const colorScheme = useColorScheme();
   const colors = colorScheme === 'dark' ? Colors.dark : Colors.light;
-  const { t } = useTranslation();
   const isDesktop = useIsDesktop();
+  const { t } = useTranslation();
   const [matches, setMatches] = useState<RankedMatch[]>([]);
   const [loading, setLoading] = useState(true);
   const [myAppId, setMyAppId] = useState('');
@@ -64,7 +64,9 @@ export default function MatchesTabScreen() {
         fetchAllUsers(),
         fetchMyFilters(),
       ]);
-      const mutualMatchAppIds = new Set(await fetchMutualMatchAppIds(myAppId));
+      const mutualMatchAppIds = new Set(
+        await fetchMutualMatchAppIds(myAppId),
+      );
 
       if (!currentUser) {
         throw new Error('Current user profile not found');
@@ -110,7 +112,9 @@ export default function MatchesTabScreen() {
 
           return { ...candidate, ...ranking };
         })
-        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+        .sort(
+          (a, b) => b.score - a.score || a.name.localeCompare(b.name),
+        );
 
       setMatches(rankedMatches);
     } catch (error) {
@@ -157,8 +161,12 @@ export default function MatchesTabScreen() {
       >
         <Sparkles size={22} color={colors.base} />
         <View style={styles.infoContent}>
-          <ThemedText type="defaultSemiBold">{t('matches.ranking')}</ThemedText>
-          <ThemedText>{t('matches.rankingDescription')}</ThemedText>
+          <ThemedText type="defaultSemiBold">
+            {t('matches.ranking')}
+          </ThemedText>
+          <ThemedText>
+            {t('matches.rankingDescription')}
+          </ThemedText>
         </View>
       </View>
 
@@ -192,8 +200,8 @@ export default function MatchesTabScreen() {
                 console.error(error);
                 Toast.show({
                   type: 'error',
-                  text1: t('common.error'),
-                  text2: t('matches.unmatchFailed'),
+                          text1: t('common.error'),
+                          text2: t('matches.unmatchFailed'),
                 });
               }
             }}

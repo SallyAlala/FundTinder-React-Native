@@ -1,17 +1,17 @@
 import { Platform, StyleSheet, View } from 'react-native';
-import { TextField } from '@/components/ui/text-field';
+import { TextField } from '@/components/ui/text-field/text-field';
 import { useState } from 'react';
-import { ThemedText } from '@/components/themed-text';
+import { ThemedText } from '@/components/themed-text/themed-text';
 import { Colors, Fonts } from '@/constants/theme';
 import { Lock, Mail } from 'lucide-react-native';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/button/button';
 import LottieView from 'lottie-react-native';
-import { Screen } from '@/components/ui/screen';
-import { login } from '@/services/authService';
+import { Screen } from '@/components/ui/screen/screen';
+import { login } from '@/services/auth-service/authService';
 import { router } from 'expo-router';
 import Toast from 'react-native-toast-message';
-import { useIsDesktop } from '@/hooks/use-is-desktop';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
+import { useColorScheme } from '@/hooks/use-color-scheme/use-color-scheme';
 import { useTranslation } from 'react-i18next';
 
 export default function LoginScreen() {

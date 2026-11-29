@@ -6,31 +6,27 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import ParallaxScrollView from '@/components/parallax-scroll-view/parallax-scroll-view';
+import { ThemedText } from '@/components/themed-text/themed-text';
+import { ThemedView } from '@/components/themed-view/themed-view';
 import { Colors, Fonts } from '@/constants/theme';
 import LottieView from 'lottie-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { useIsDesktop } from '@/hooks/use-is-desktop';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-import { askLili } from '@/services/liliAIService';
-import { TextField } from '@/components/ui/text-field';
-import { Button } from '@/components/ui/button';
+import { useIsDesktop } from '@/hooks/use-is-desktop/use-is-desktop';
+import { useColorScheme } from '@/hooks/use-color-scheme/use-color-scheme';
+import { askLili } from '@/services/lili-ai/liliAIService';
+import { TextField } from '@/components/ui/text-field/text-field';
+import { Button } from '@/components/ui/button/button';
+import { LiliMessage } from '@/types/lili-message';
 import { useTranslation } from 'react-i18next';
 import i18n from '@/constants/i18n';
-
-type LiliMessage = {
-  role: 'assistant' | 'user';
-  content: string;
-};
 
 export default function LiliAITabScreen() {
   const isDesktop = useIsDesktop();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
   const colors = isDark ? Colors.dark : Colors.light;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -49,6 +45,19 @@ export default function LiliAITabScreen() {
     t('lili.themes'),
     t('lili.profile'),
   ];
+
+  useEffect(() => {
+    setMessages((currentMessages) => {
+      if (
+        currentMessages.length !== 1 ||
+        currentMessages[0].role !== 'assistant'
+      ) {
+        return currentMessages;
+      }
+
+      return [{ role: 'assistant', content: t('lili.welcome') }];
+    });
+  }, [i18n.language, t]);
 
   const handleSend = async (message: string) => {
     const trimmedMessage = message.trim();
