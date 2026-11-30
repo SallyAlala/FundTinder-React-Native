@@ -109,7 +109,11 @@ export default function SignUpScreen() {
   };
 
   return (
-    <ScrollView>
+    <ScrollView
+      style={[styles.scrollView, { backgroundColor: colors.background }]}
+      contentContainerStyle={styles.scrollContent}
+      keyboardShouldPersistTaps="handled"
+    >
       <Screen>
         <View style={[styles.pageStyle, isDesktop && styles.desktopPageStyle]}>
           <View>
@@ -152,7 +156,9 @@ export default function SignUpScreen() {
                     <ThemedText
                       style={{
                         textAlign: 'center',
-                        width: 80,
+                        width: 112,
+                        fontSize: 14,
+                        lineHeight: 18,
                       }}
                     >
                       {t('auth.addProfilePicture')}
@@ -251,6 +257,14 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'transparent',
     justifyContent: 'space-between',
+  },
+
+  scrollView: {
+    flex: 1,
+  },
+
+  scrollContent: {
+    flexGrow: 1,
   },
 
   desktopPageStyle: {
